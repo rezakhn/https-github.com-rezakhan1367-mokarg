@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>موکارگ - مدیریت کارگاه</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Icons+Outlined&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css" />
+    <style>
+      .app-loader {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #f3f4f6; /* Default light theme background */
+        z-index: 9999;
+        transition: opacity 0.5s ease-out;
+      }
+      body[data-theme="dark"] .app-loader {
+        background-color: #111827;
+      }
+      body[data-theme="forest"] .app-loader {
+        background-color: #f0fdf4;
+      }
+      .app-loader.is-hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .spinner {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: inline-block;
+        border-top: 4px solid #4f46e5; /* Default primary for light theme */
+        border-right: 4px solid transparent;
+        animation: spin 1s linear infinite;
+      }
+      body[data-theme="dark"] .spinner {
+        border-top-color: #6366f1;
+      }
+      body[data-theme="forest"] .spinner {
+        border-top-color: #16a34a;
+      }
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/"
+  }
+}
+</script>
+</head>
+  <body>
+    <script>
+      (function() {
+        let theme = 'dark'; // Default theme
+        try {
+          const settingsString = localStorage.getItem('mokargSettings');
+          if (settingsString) {
+            theme = JSON.parse(settingsString).theme || 'dark';
+          } else {
+            // Backward compatibility for old theme key
+            const oldTheme = localStorage.getItem('mokargTheme');
+            if (oldTheme) theme = oldTheme;
+          }
+        } catch (e) {
+          // Fallback to default in case of parsing error
+        }
+        document.body.setAttribute('data-theme', theme);
+      })();
+    </script>
+    <div id="app-loader" class="app-loader">
+      <div class="spinner"></div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="index.tsx"></script>
+  </body>
+</html>
